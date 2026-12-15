@@ -1,5 +1,51 @@
 # AISOC 주간보고
 
+### 11/30(월) ~ 12/4(금)
+```bash
+11/30(월)
+
+- aisoc-web: 대시보드(page.tsx) LLM사용량 영역 호출건수/입력토큰/출력토큰에 1000단위 구분기호(콤마) 적용
+- formatCount를 lib/format.ts에 재사용 가능한 함수로 분리
+- README.md 패키지구조 섹션 최신화
+
+12/1(화)
+
+- 버그 수정: PATCH /api/tools/active가 200으로 응답하지만 프론트에서 Unexpected end of JSON input 에러 발생 → 수정, 동일 패턴을 downloadFile에도 적용
+- 좌측 메뉴 개편: Sidebar.tsx를 운영(대시보드/검토대기/Investigation/Hunting) · 설정(MCP Tools/조사전략/분류매핑) · 관리(사용자목록/권한설정/활동로그조회) 3개 그룹으로 재구성 + 메뉴별 아이콘 추가(권한설정은 방패 아이콘)
+- 커스텀 대시보드: sendmessage 참고 디자인을 /test 임시 페이지에 먼저 반영 후 검증 → 문제없어 메인 page.tsx로 승격(테스트 메뉴/퍼미션 행 정리 포함)
+- 검토대기/Investigation/Hunting/MCP Tools/조사전략/분류매핑/사용자/권한관리/활동로그조회 각 화면에 안내 설명글 추가, TraceDetailModal/InvestigationDetailModal/HuntingDetailModal/FindingDetailModal에 BreadCrumb 추가(티켓ID 또는 상세명 노출)
+- review/page.tsx 검토 컬럼을 버튼+모달 방식으로 변경, users/logs 테이블 row 클릭 시 모달 노출
+- 권한관리(permissions) 역할 추가/수정/삭제 기능 구현(FE+BE)
+- 작업 내용 JMWORK.md에 기록
+
+12/2(수)
+
+- 대시보드 "지금 처리할 것 > 실패한 Investigation(최근 7일)" 영역 및
+- HuntingDetailModal/InvestigationDetailModal/RoleFormModal/TraceDet시 닫히는 현상 수정(의도치 않은 닫힘 방지)
+- (부수) 로컬 PostgreSQL/pgAdmin4 접속 오류 트러블슈팅
+- 작업 내용 JMWORK.md에 기록
+
+12/3(목)
+
+- 로그인 실패 로깅: 비밀번호 오류/승인 미처리/Entra 연동 실패 3가지  조회 화면에서 상태(status)로 구분 + 상태별 색상 표시
+- 대시보드 증감률 기능: Investigation/Hunting 현황, LLM사용량, 심각 기간 대비 증감률(%)·건수 비교 표시(전체기간 필터시 숨김)
+- LLM사용량/심각도별 처리시간 영역에 CSV/JSON/XLSX 다운로드(+권한 추
+- DashboardService private 메소드 this. 명시 및 한글 주석 보강
+- 대시보드 "직접입력" 날짜를 캘린더 UI로 변경(사용자목록 화면 캘린더
+- MCP Tools 목록을 분류매핑처럼 "활성 항목만 기본 노출 + 비활성포함 거
+- 배포 관련: EC2 환경 HTTPS 인증서 생성 스크립트 작성, server.mjs 관Hunting설정 메뉴 신규 추가: Gate 통과 IOC 내부 로그 대조 기간(look  설정값 연동, 설명글 위치 조정대시보드 위젯/운영현황 메뉴(대형 작업 시작): AI_SOC_요구사항_정리.13 기반으로 7개 위젯 생성 + 위젯 클릭 시 상세로 드릴다운되는"운영현황" 메뉴 신설(백엔드/프론트 병렬 작업으로 자정 넘어 12/4까
+
+12/4(금)
+
+- 운영현황 메뉴 마무리: opsMetrics.tsx/page.tsx 등 한글 주석 보강, 대시보드 신규 항목 클릭 시 운영현황으로 드릴다운 + 선택한 필터(기간/심각도 등) 함께 전달, 로딩 완료 후 해당 영역으로 스크롤 이동 처리, 필터 체크박스/셀렉트 변경 시 자
+- 통합검색 메뉴 신규 구현: AI_SOC_요구사항_정리.md FR-EXP-001,2,3 기ing 통합 탭 검색 화면(FE+BE), 이후 탭별 컬럼 기반 추가조건 필터 및상세모달 텍스트 조건 검색 기능 확장(심각도 대소문자 불일치 버그 수
+- 저장된 뷰 공유 기능: 통합검색 저장뷰에 공유 버튼 추가 → 사용자 검  로그인 시 해당 뷰 노출(ShareViewModal에 닫기(X) 버튼 추가, 배경클릭
+  닫힘은 방지)
+- CSV/JSON/XLSX 내보내기 컬럼 선택 기능 착수
+
+---작업 흐름상 운영현황(12/3~12/4)과 통합검색(12/4)은 백엔드/프론트를   작업이었고, 나머지는 UI/UX 다듬기·버그 수정 위주의 소규모작업들이었습니다.
+```
+
 ### 11/23(월) ~ 11/27(금)
 ```bash
 11/23(월)
