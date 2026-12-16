@@ -1,5 +1,50 @@
 # AISOC 주간보고
 
+### 12/7(월) ~ 12/11(금)
+```bash
+12/7(월)
+
+기록된 세션 활동 없음 (UTC/KST 경계 보정 후에도 매칭되는 로그 없음).
+
+12/8(화)
+
+- Teams 알림 신규 구현: Teams Workflows 웹훅으로 팀즈 채널 알림 발송 기능 구현 (DTO/Service/Controller), FR-CASE-002 반영(soarLandingUrl 랜딩), 테스트 API+권한(M000A013)+버튼 추가
+- PowerAutomate 호출 시 PKIX 인증서 오류, EC2 curl은 되는데 springboot는 401 나는 문제 해결, FactSet 필드 순서(map 입력 순서 유지) 수정
+- application-dev.yml/application-local.yml DB 접속정보 변경
+- aisoc-spec 폴더 정리 후 FR-STR-002, FR-WEB-003, FR-CASE-003/008, FR-DASH-001/005/014/020 스펙 반영
+- McpToolDetailModal.tsx Input Schema 기본 접힘 처리
+- 대시보드 헬스체크 호출을 페이지 진입마다 → 5분 주기 백그라운드 체크로 변경
+
+12/9(수)
+
+- Spring Boot 배치 구현방식 조사 후 teams-alert.md 기반 알람 배치 구현(헬스체크/헌팅/조사 에스컬레이션 3종)
+- 고급검색: 묶임 순서 표시, 불일치 조건 추가, 포함/일치/불일치(contains/equals/not_equals) 라벨링, 미만/초과 등호 표기
+- 데이터 export 기능 전체 화면 확대 적용 (FR-EXP-002/006)
+- 보안 점검: 로그의 클라이언트 IP 노출 방식 점검 → 신뢰된 프록시에서만 X-Forwarded-For 신뢰하도록 AppUtil.getClientIp() 수정
+- FR-FB-001(Analyst 판단→SOAR 종결 결과 영역 분리), FR-FB-002, FR-HA-001/006, FR-IA-009, FR-WEB-002, FR-MCP-004/008, FR-COM-003 반영
+- 다른 Claude 세션과 크로스세션 협업으로 FR-WEB-002/FR-FB-002 간 FE 반영 누락분(안내문구, data-fix 태그) 보완
+- 세션 타임아웃/동시세션 DB 설정 변경 후 로그인 시 좌측메뉴 미노출 버그 수정
+- OpenCTI 수집/헌팅 3종 문서(즉시수집/환경수집·Gate예약/기간지정 수동헌팅) 내용 논의
+
+12/10(목)
+
+- FR-HA-002(Gate 스케줄 시간 @Value 설정값 주입)/003/007, FR-IA-006, FR-MCP-006 반영
+- 조사반복 한도 설정: config_key 하드코딩 제거하고 서비스단 분기 처리로 리팩터링, 미등록 시 노출되는 에러 메시지를 실제 원인으로 교체, UI 기본 접힘+화살표 위치 조정
+- Sidebar.tsx 로고+타이틀 클릭 시 대시보드 랜딩, 그룹 접고펼치기 추가
+- FR-DASH-901: 샘플데이터 파일 제거해도 동작하도록 BE 보강, Verdict 분포 7일 추이 위젯 구현(범례 가로배치, TPI/TPNI/FP 순 정렬), LLM 사용량 7일 추세 권한행(M000A015) 추가
+- (업무 외) 오사카 여행 일정(OSAKA.md) 동선 조정 — 리버크루즈/오도리타코, 신사이바시 규카츠 마코
+
+12/11(금)
+
+- FR-MCP-901 반영 중 aisoc-web/AGENTS.md의 프롬프트 인젝션 의심 문구를 팀메이트 세션이 보고 → 스펙과 다른 구현 롤백 후 재작업
+- FR-STR-901/902 반영 (조사전략 화면 category 카드화 등, 분석 전용 세션과 교차검증)
+- hunting 페이지 레이아웃 정리(OpenCTI 즉시수집 버튼/결과 통합, 기간헌팅 탭 삭제 및 버튼화), Hunting 일일보고서 상세 API 변경 반영
+- review 페이지 # 컬럼 삭제 + 헤더 전체 클릭 정렬 기능
+- 대시보드 위젯 위치 변경 기능, WidgetPickerModal에 기존 위젯 추가 지원
+- Investigation 상세 모달 탭 구성 개편(ivst-modal-tab.md 기반)
+- 권한관리 화면 parentCode 그룹핑+접고펼치기(다른 세션 구현, tsc 통과) 후 매핑/미매핑 메뉴 정렬 순서 통일, 기본/테스트 권한 비활성화 SQL 추가
+```
+
 ### 11/30(월) ~ 12/4(금)
 ```bash
 11/30(월)
