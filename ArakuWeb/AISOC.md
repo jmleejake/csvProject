@@ -426,3 +426,42 @@ claude
 4. 혹시 다른 작업 디렉토리(aisoc-no-okta)에서 새 세션을 시작할 경우엔 그쪽엔 이 notepad가 없으니,
 저에게 "aisoc-web 쪽 notepad 좀 봐줘" 하고 경로를 알려주시면 Read 도구로 바로 불러올 수 있습니다.
 ```
+
+## 헌팅 개발자가 전달해준 웹주소의 정체
+```bash
+
+❯ test-b873d-hunting-docs.web.app 이런거는 뭘로 만들수있는거야
+
+*.web.app은 Firebase Hosting이 프로젝트마다 기본으로 붙여주는 도메인입니다
+(다른 하나는 *.firebaseapp.com). 즉 firebase.google.com에서 무료로 제공하는 정적 사이트 호스팅 서비스로 만든 겁니다.
+
+- test-b873d-hunting-docs 부분은 Firebase 프로젝트 ID입니다. 보통 원하는 이름(hunting-docs)이 이미 다른 사람이 써서 중복되면, 
+Firebase가 뒤에(또는 앞에) b873d 같은 랜덤 문자열을 자동으로 붙여서 고유한 ID를 만들어줍니다.
+- 만드는 방법은 대략:
+  a. Firebase 콘솔(console.firebase.google.com)에서 프로젝트 생성
+  b. npm install -g firebase-tools → firebase login → firebase init hosting
+  c. 정적 파일(HTML/CSS/JS, 또는 Next.js export/빌드 결과물)을 public 폴더에 두고 firebase deploy
+  d. 그러면 자동으로 프로젝트ID.web.app 주소가 생성됨
+
+용도는 보통 문서 사이트, 데모 페이지, 간단한 정적 웹앱 배포용입니다. 지금 작업 중인 aisoc-web/aisoc-no-okta와는 무관한, 
+별도의 (아마 테스트/문서 용) Firebase 프로젝트로 보입니다.
+
+Vercel(*.vercel.app)이나 Netlify(*.netlify.app)도 비슷한 역할을 하는 대안입니다. 
+혹시 이 URL로 지금 하시려는 작업(예: 사내 문서 사이트를 비슷하게 만들고 싶다거나)이 있으신가요?
+
+❯ firebase, vercel, netlify 셋중에 범용적(?)으로 많이 쓰이는건 어떤거야?
+
+용도에 따라 다릅니다.
+
+- Vercel: Next.js를 만든 회사라 Next.js/React 계열 프레임워크 배포에는 사실상 표준처럼 쓰입니다. 
+개인 프로젝트~스타트업 프론트엔드 배포에서 가장 "범용적으로 많이 쓰인다"는 평가를 받는 편입니다. 
+(지금 작업 중인 aisoc-web도 Next.js라 궁합이 제일 좋습니다.)
+- Netlify: Vercel보다 먼저 나온 "Jamstack 호스팅"의 원조 격. 
+정적 사이트/Gatsby/Hugo 같은 데서 강세였는데, 최근엔 Vercel에 점유율을 많이 내준 분위기입니다. 빌드 설정 UI가 직관적이라는 평은 여전함.
+- Firebase Hosting: 단독 "프론트엔드 호스팅 서비스"로서의 인기는 셋 중 가장 낮지만, 
+Firebase 생태계(Auth, Firestore, Functions 등)를 같이 쓰는 모바일/백엔드 중심 프로젝트에서는 선택지가 됩니다. 
+순수 정적/SSR 프론트 배포 목적이면 잘 안 고릅니다.
+
+
+요약하면 프론트엔드 배포 전반의 범용성 기준으로는 Vercel이 1순위, 그 다음 Ne 이미 쓰고 있을 때"의 선택지에 가깝습니다.
+```
